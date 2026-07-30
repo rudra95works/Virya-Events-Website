@@ -44,17 +44,23 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="relative border-b border-border bg-background py-20 md:py-28">
+    <section
+      id="contact"
+      className="bg-background pt-20 pb-10 md:pt-24 md:pb-12"
+    >
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Left: intro + channels */}
+
+          {/* Left */}
           <Reveal>
             <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">
               Get in touch
             </p>
+
             <h2 className="font-heading mt-3 text-balance text-3xl font-semibold text-primary sm:text-4xl">
               Let&apos;s plan something unforgettable.
             </h2>
+
             <p className="mt-4 max-w-md text-pretty leading-relaxed text-muted-foreground">
               Tell us a little about your event and we&apos;ll respond with a customized proposal.
               No stress, no confusion — just a clear next step.
@@ -72,10 +78,12 @@ export function ContactSection() {
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/5 text-primary transition-colors group-hover:bg-accent/15 group-hover:text-accent">
                     <channel.icon className="h-5 w-5" />
                   </span>
+
                   <span>
                     <span className="block text-xs uppercase tracking-wider text-muted-foreground">
                       {channel.label}
                     </span>
+
                     <span className="font-heading text-base font-medium text-primary">
                       {channel.value}
                     </span>
@@ -85,7 +93,7 @@ export function ContactSection() {
             </div>
           </Reveal>
 
-          {/* Right: form */}
+          {/* Right */}
           <Reveal delay={120}>
             <div className="rounded-[2rem] border border-border bg-card p-6 shadow-[0_30px_60px_-36px_rgba(31,42,68,0.4)] sm:p-8">
               {submitted ? (
@@ -93,9 +101,11 @@ export function ContactSection() {
                   <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-accent/15 text-accent">
                     <Check className="h-7 w-7" />
                   </span>
+
                   <h3 className="font-heading mt-5 text-xl font-semibold text-primary">
                     Thank you — request received.
                   </h3>
+
                   <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
                     We&apos;ve noted your details and will be in touch shortly with a customized
                     proposal for your celebration.
@@ -119,6 +129,7 @@ export function ContactSection() {
                         placeholder="Your name"
                       />
                     </Field>
+
                     <Field id="phone" label="Phone">
                       <input
                         id="phone"
@@ -145,10 +156,17 @@ export function ContactSection() {
                   </Field>
 
                   <Field id="eventType" label="Event type">
-                    <select id="eventType" name="eventType" required className={inputClass} defaultValue="">
+                    <select
+                      id="eventType"
+                      name="eventType"
+                      required
+                      className={inputClass}
+                      defaultValue=""
+                    >
                       <option value="" disabled>
                         Select an event type
                       </option>
+
                       {eventTypes.map((type) => (
                         <option key={type} value={type}>
                           {type}
@@ -175,6 +193,7 @@ export function ContactSection() {
                     Send Request
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Button>
+
                   <p className="text-center text-xs text-muted-foreground">
                     We&apos;ll never share your details. Response within one business day.
                   </p>
@@ -182,6 +201,7 @@ export function ContactSection() {
               )}
             </div>
           </Reveal>
+
         </div>
       </div>
     </section>

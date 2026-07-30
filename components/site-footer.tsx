@@ -8,8 +8,13 @@ const quickLinks = [
 ]
 
 const legalLinks = [
-  { label: 'Privacy Policy', href: '#' },
-  { label: 'Terms', href: '#' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+  {
+  label: 'Refund & Cancellation',
+  href: '/refund-and-cancellation',
+},
+  { label: 'Disclaimer', href: '/disclaimer' },
 ]
 
 const socials = [
@@ -22,26 +27,35 @@ export function SiteFooter() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-secondary text-primary-foreground">
-      <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <Logo className="h-8 w-8 text-primary-foreground" />
-              <span className="font-heading text-lg font-semibold tracking-tight">
-                Virya <span className="font-normal text-primary-foreground/70">Events</span>
+    <footer className="border-t border-white/5 bg-secondary text-primary-foreground">
+      <div className="mx-auto max-w-5xl px-6 py-16 lg:px-8">
+
+        <div className="grid grid-cols-1 gap-16 md:grid-cols-[2fr_1fr_1fr] md:gap-x-20">
+
+          {/* Brand */}
+          <div>
+            <div className="flex items-center gap-3">
+              <Logo className="h-10 w-10 text-white" />
+
+              <span className="font-heading text-xl font-semibold tracking-tight text-white">
+                Virya{" "}
+                <span className="font-normal text-white/80">
+                  Events
+                </span>
               </span>
             </div>
-            <p className="mt-4 max-w-sm text-pretty text-sm leading-relaxed text-primary-foreground/70">
-              Every celebration deserves to be remembered. Professional planning, trusted vendor
-              coordination and seamless execution — based in Bengaluru.
+
+            <p className="mt-6 max-w-sm text-[15px] leading-7 text-white/80">
+              Premium event planning with trusted vendor partnerships and
+              seamless execution across Bengaluru.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+
+            <div className="mt-10 flex flex-wrap gap-3">
               {socials.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
-                  className="inline-flex items-center rounded-full border border-primary-foreground/15 px-4 py-2 text-xs font-medium text-primary-foreground/80 transition-colors hover:border-accent/50 hover:bg-accent/10 hover:text-accent"
+                  className="inline-flex items-center rounded-full border border-white/10 px-4 py-1.5 text-sm font-medium text-white/85 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
                 >
                   {social.label}
                 </a>
@@ -49,16 +63,18 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div>
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-primary-foreground/90">
+          {/* Quick Links */}
+          <div className="pt-4">
+            <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.18em] text-white">
               Quick Links
             </h3>
-            <ul className="mt-4 space-y-2.5">
+
+            <ul className="mt-6 space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm text-primary-foreground/70 transition-colors hover:text-accent"
+                    className="text-sm text-white/75 underline-offset-4 transition-all duration-300 hover:text-white hover:underline"
                   >
                     {link.label}
                   </a>
@@ -67,16 +83,18 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-primary-foreground/90">
+          {/* Legal */}
+          <div className="pt-4">
+            <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.18em] text-white">
               Legal
             </h3>
-            <ul className="mt-4 space-y-2.5">
+
+            <ul className="mt-6 space-y-3">
               {legalLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm text-primary-foreground/70 transition-colors hover:text-accent"
+                    className="text-sm text-white/75 underline-offset-4 transition-all duration-300 hover:text-white hover:underline"
                   >
                     {link.label}
                   </a>
@@ -84,16 +102,25 @@ export function SiteFooter() {
               ))}
             </ul>
           </div>
+
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-primary-foreground/10 pt-8 sm:flex-row">
-          <p className="text-xs text-primary-foreground/60">
-            &copy; {year} Virya Events. All rights reserved.
-          </p>
-          <p className="text-xs text-primary-foreground/60">
-            Every Celebration Deserves to Be Remembered.
-          </p>
+        <div className="mt-16 border-t border-accent/20 pt-8">
+          <div className="flex flex-col items-center justify-center gap-3 text-center md:flex-row">
+
+            <p className="text-xs tracking-wide text-white/55">
+              © {year} Virya Events. All rights reserved.
+            </p>
+
+            <span className="hidden h-1 w-1 rounded-full bg-accent/50 md:block" />
+
+            <p className="text-xs tracking-wide text-white/55">
+              Every Celebration Deserves to Be Remembered.
+            </p>
+
+          </div>
         </div>
+
       </div>
     </footer>
   )

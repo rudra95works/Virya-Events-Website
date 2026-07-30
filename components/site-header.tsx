@@ -7,10 +7,10 @@ import { buttonVariants } from '@/components/ui/button'
 import { Logo } from '@/components/logo'
 
 const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/#home' },
+  { label: 'Services', href: '/#services' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
 ]
 
 export function SiteHeader() {
@@ -33,15 +33,20 @@ export function SiteHeader() {
 
   return (
     <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled
-          ? 'border-b border-border/70 bg-background/80 backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent',
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20 lg:px-8">
-        <a href="#home" className="flex items-center gap-2.5" aria-label="Virya Events home">
+  className={cn(
+    'fixed inset-x-0 top-0 z-50 transition-all duration-500',
+    scrolled
+      ? 'border-b border-white/10 bg-black/95 backdrop-blur-2xl shadow-xl'
+      : 'border-b border-transparent bg-transparent',
+  )}
+>
+  <div
+    className={cn(
+      'mx-auto flex max-w-6xl items-center justify-between px-5 lg:px-8 transition-all duration-500',
+      scrolled ? 'h-16 md:h-16' : 'h-16 md:h-20',
+    )}
+  >
+        <a href="/#home" className="flex items-center gap-2.5" aria-label="Virya Events home">
           <Logo className="h-8 w-8 text-primary" />
           <span className="font-heading text-lg font-semibold tracking-tight text-primary">
             Virya <span className="font-normal text-muted-foreground">Events</span>
@@ -53,7 +58,7 @@ export function SiteHeader() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-secondary/80 transition-colors hover:text-primary"
+              className="text-sm font-medium text-primary/90 transition-colors duration-300 hover:text-white"
             >
               {link.label}
             </a>
@@ -62,7 +67,7 @@ export function SiteHeader() {
 
         <div className="hidden md:block">
           <a
-            href="#contact"
+            href="/#contact"
             className={cn(
               buttonVariants(),
               'h-10 rounded-full bg-primary px-6 text-primary-foreground hover:bg-primary/90',
@@ -96,13 +101,13 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="rounded-xl px-3 py-3 text-base font-medium text-secondary transition-colors hover:bg-muted"
+              className="rounded-xl px-3 py-3 text-base font-medium text-primary transition-colors hover:bg-muted"
             >
               {link.label}
             </a>
           ))}
           <a
-            href="#contact"
+            href="/#contact"
             onClick={() => setOpen(false)}
             className={cn(
               buttonVariants(),
