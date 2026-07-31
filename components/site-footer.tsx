@@ -1,26 +1,21 @@
+import { Mail, MapPin, MessageCircle } from 'lucide-react'
 import { Logo } from '@/components/logo'
 
 const quickLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/#home' },
+  { label: 'Services', href: '/#services' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
 ]
 
 const legalLinks = [
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Terms & Conditions', href: '/terms-and-conditions' },
   {
-  label: 'Refund & Cancellation',
-  href: '/refund-and-cancellation',
-},
+    label: 'Refund & Cancellation',
+    href: '/refund-and-cancellation',
+  },
   { label: 'Disclaimer', href: '/disclaimer' },
-]
-
-const socials = [
-  { label: 'Instagram', href: '#' },
-  { label: 'Facebook', href: '#' },
-  { label: 'LinkedIn', href: '#' },
 ]
 
 export function SiteFooter() {
@@ -28,53 +23,65 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-white/5 bg-secondary text-primary-foreground">
-      <div className="mx-auto max-w-5xl px-6 py-16 lg:px-8">
-
-        <div className="grid grid-cols-1 gap-16 md:grid-cols-[2fr_1fr_1fr] md:gap-x-20">
-
+      <div className="mx-auto max-w-6xl px-6 pt-16 pb-12 lg:px-8">
+        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[2.1fr_0.9fr_0.9fr] md:gap-x-16">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-3">
-              <Logo className="h-10 w-10 text-white" />
+            <div className="flex items-center gap-2.5">
+              <Logo className="h-12 w-12 text-white" />
 
-              <span className="font-heading text-xl font-semibold tracking-tight text-white">
-                Virya{" "}
+              <span className="font-heading text-[1.4rem] font-semibold tracking-tight text-white">
+                Virya{' '}
                 <span className="font-normal text-white/80">
                   Events
                 </span>
               </span>
             </div>
 
-            <p className="mt-6 max-w-sm text-[15px] leading-7 text-white/80">
-              Premium event planning with trusted vendor partnerships and
-              seamless execution across Bengaluru.
+            <p className="mt-5 max-w-md text-[15px] leading-7 text-white/75">
+              Creating memorable celebrations through thoughtful planning,
+              trusted vendor partnerships, and seamless execution across
+              Bengaluru.
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-3">
-              {socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  className="inline-flex items-center rounded-full border border-white/10 px-4 py-1.5 text-sm font-medium text-white/85 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
-                >
-                  {social.label}
-                </a>
-              ))}
+            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 text-sm">
+              <a
+                href="mailto:connect@virya.in"
+                className="flex items-center gap-2 text-white/75 transition-all duration-300 hover:text-white"
+              >
+                <Mail className="h-4 w-4" />
+                <span>connect@virya.in</span>
+              </a>
+
+              <a
+                href="https://wa.me/919731620695?text=Hi%20Virya%20Events,%20I'm%20interested%20in%20planning%20an%20event."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-white/75 transition-all duration-300 hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>WhatsApp</span>
+              </a>
+
+              <div className="flex items-center gap-2 text-white/75">
+                <MapPin className="h-4 w-4" />
+                <span>Bengaluru</span>
+              </div>
             </div>
           </div>
 
           {/* Quick Links */}
-          <div className="pt-4">
+          <div>
             <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.18em] text-white">
               Quick Links
             </h3>
 
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-5 space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm text-white/75 underline-offset-4 transition-all duration-300 hover:text-white hover:underline"
+                    className="text-sm text-white/70 transition-all duration-300 hover:translate-x-1 hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -84,17 +91,17 @@ export function SiteFooter() {
           </div>
 
           {/* Legal */}
-          <div className="pt-4">
+          <div>
             <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.18em] text-white">
               Legal
             </h3>
 
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-5 space-y-3">
               {legalLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm text-white/75 underline-offset-4 transition-all duration-300 hover:text-white hover:underline"
+                    className="text-sm text-white/70 transition-all duration-300 hover:translate-x-1 hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -102,25 +109,19 @@ export function SiteFooter() {
               ))}
             </ul>
           </div>
-
         </div>
 
-        <div className="mt-16 border-t border-accent/20 pt-8">
-          <div className="flex flex-col items-center justify-center gap-3 text-center md:flex-row">
-
-            <p className="text-xs tracking-wide text-white/55">
+        <div className="mt-14 border-t border-white/10 pt-5">
+          <div className="flex flex-col items-center justify-between gap-2 text-center md:flex-row">
+            <p className="text-xs text-white/40">
               © {year} Virya Events. All rights reserved.
             </p>
 
-            <span className="hidden h-1 w-1 rounded-full bg-accent/50 md:block" />
-
-            <p className="text-xs tracking-wide text-white/55">
+            <p className="text-xs font-medium tracking-wide text-white/55">
               Every Celebration Deserves to Be Remembered.
             </p>
-
           </div>
         </div>
-
       </div>
     </footer>
   )
