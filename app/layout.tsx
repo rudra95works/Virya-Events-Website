@@ -74,8 +74,8 @@ export const metadata: Metadata = {
 
 
 export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#f6f5f2',
+  colorScheme: 'dark',
+  themeColor: '#0b0b0b',
 }
 
 const localBusinessJsonLd = {
@@ -105,7 +105,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${manrope.variable} bg-background`}>
+    <html
+  lang="en"
+  className={`dark ${inter.variable} ${manrope.variable} bg-background`}
+>
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
