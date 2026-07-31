@@ -49,10 +49,10 @@ const reasons = [
 
 export function WhySection() {
   return (
-    <section
-      id="about"
-      className="relative border-b border-border bg-background py-20 md:py-28"
-    >
+   <section
+  id="about"
+  className="relative border-b border-border bg-background pt-10 pb-20 md:pt-14 md:pb-28"
+>
      <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-16 px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:px-8">
 
         {/* Left Side */}
