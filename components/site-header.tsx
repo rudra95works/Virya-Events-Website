@@ -33,23 +33,42 @@ export function SiteHeader() {
 
   return (
     <header
-  className={cn(
-    'fixed inset-x-0 top-0 z-50 transition-all duration-500',
-    scrolled
-      ? 'border-b border-white/10 bg-black/95 backdrop-blur-2xl shadow-xl'
-      : 'border-b border-transparent bg-transparent',
-  )}
->
-  <div
-    className={cn(
-      'mx-auto flex max-w-6xl items-center justify-between px-5 lg:px-8 transition-all duration-500',
-      scrolled ? 'h-16 md:h-16' : 'h-16 md:h-20',
-    )}
-  >
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-all duration-500',
+        scrolled
+          ? 'border-b border-white/10 bg-black/95 backdrop-blur-2xl shadow-xl'
+          : 'border-b border-transparent bg-transparent',
+      )}
+    >
+      <div
+        className={cn(
+          'mx-auto flex max-w-6xl items-center justify-between px-5 lg:px-8 transition-all duration-500',
+          scrolled ? 'h-16 md:h-16' : 'h-16 md:h-20',
+        )}
+      >
         <a href="/#home" className="flex items-center gap-2.5" aria-label="Virya Events home">
-          <Logo className="h-8 w-8 text-primary" />
-          <span className="font-heading text-lg font-semibold tracking-tight text-primary">
-            Virya <span className="font-normal text-muted-foreground">Events</span>
+          <Logo
+            className={cn(
+              'h-8 w-8 transition-colors duration-300',
+              scrolled ? 'text-white' : 'text-black',
+            )}
+          />
+
+          <span
+            className={cn(
+              'font-heading text-lg font-semibold tracking-tight transition-colors duration-300',
+              scrolled ? 'text-white' : 'text-black',
+            )}
+          >
+            Virya{' '}
+            <span
+              className={cn(
+                'font-normal transition-colors duration-300',
+                scrolled ? 'text-white/70' : 'text-black/70',
+              )}
+            >
+              Events
+            </span>
           </span>
         </a>
 
@@ -58,7 +77,12 @@ export function SiteHeader() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-primary/90 transition-colors duration-300 hover:text-white"
+              className={cn(
+                'text-sm font-medium transition-colors duration-300',
+                scrolled
+                  ? 'text-white/90 hover:text-white'
+                  : 'text-black/90 hover:text-black',
+              )}
             >
               {link.label}
             </a>
@@ -79,7 +103,10 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-primary md:hidden"
+          className={cn(
+            'inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-300 md:hidden',
+            scrolled ? 'text-white' : 'text-black',
+          )}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -106,6 +133,7 @@ export function SiteHeader() {
               {link.label}
             </a>
           ))}
+
           <a
             href="/#contact"
             onClick={() => setOpen(false)}
