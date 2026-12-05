@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { google } from "googleapis";
 import { sendLeadNotification } from "@/app/lib/sendLeadNotification";
-import { guard, body, contact, clean, newId, requireLead, bindLead, saveLead, failure, RequestError } from "@/app/lib/events-security";
+import { guard, body, contact, clean, newId, requireLead, bindLead, saveLead, failure, RequestError, rpc } from "@/app/lib/events-security";
 
 export async function POST(req: Request) {
   try {
@@ -10,7 +10,7 @@ export async function POST(req: Request) {
     const leadId = input.leadId ? requireLead(req,input.leadId) : newId();
     const details = contact(input);
     const lead = {...details,leadId,eventType:clean(input.eventType,100),eventDate:clean(input.eventDate,100),guests:clean(input.guests,100),budget:clean(input.budget,100),venue:clean(input.venue,200),services:Array.isArray(input.services)?input.services.slice(0,20).map(x=>clean(x,100)).filter(Boolean):[],requirements:clean(input.requirements,5000),conversationSummary:clean(input.conversationSummary,3000),conversation:Array.isArray(input.conversation)?input.conversation.slice(-20).map(x=>({role:x?.role==='assistant'?'assistant':'user',content:clean(x?.content,2000)})):[]};
-    const uploadedImages = Array.isArray(input.uploadedImages) ? input.uploadedImages.slice(0,3).filter(x=>typeof x?.url==='string' && x.url.startsWith('https://') && x.url.includes('.private.blob.vercel-storage.com/event-images/'+leadId+'/')).map(x=>({url:x.url as string})) : [];
+    const uploadedImages = Array.isArray(input.uploadedImages) ? input.uploadedImages.slice(0,3).filter(x=>typeof x?.url==='string' && (()=>{try{const u=new URL(x.url);return u.protocol==='https:' && u.hostname.endsWith('.private.blob.vercel-storage.com') && u.pathname.startsWith('/event-images/'+leadId+'/') && /^\/event-images\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp)$/.test(u.pathname)}catch{return false}})()).map(x=>({url:x.url as string})) : [];
     await saveLead(leadId,'chatbot',{...lead,...(uploadedImages.length?{uploadedImages}: {})});
     try {
 
@@ -134,18 +134,7 @@ await sheets.spreadsheets.values.update({
 
 
 
-if (guidedFlowComplete && !notificationSent) {
-  await sendLeadNotification(lead);
 
-  await sheets.spreadsheets.values.update({
-    spreadsheetId,
-    range: `${sheetName}!T${existingRowIndex}`,
-    valueInputOption: "RAW",
-    requestBody: {
-      values: [["TRUE"]],
-    },
-  });
-}
 
     } else {
 
@@ -217,6 +206,13 @@ if (guidedFlowComplete && !notificationSent) {
     
     
       } catch { console.error('Events chatbot reporting mirror failed') }
+    const complete=!!lead.eventType&&!!lead.eventDate&&!!lead.guests&&!!lead.budget&&!!lead.venue&&lead.services.length>0;
+    if(complete){
+      try {
+        const claimed=await rpc<boolean>('virya_events_notification',{p_id:leadId,p_action:'claim'});
+        if(claimed){try{await sendLeadNotification(lead);await rpc<boolean>('virya_events_notification',{p_id:leadId,p_action:'sent'});}catch{await rpc<boolean>('virya_events_notification',{p_id:leadId,p_action:'release'});console.error('Events notification failed');}}
+      }catch{console.error('Events notification state unavailable')}
+    }
     return bindLead(NextResponse.json({success:true,leadId}),leadId);
   } catch(error) {return failure(error)}
 }

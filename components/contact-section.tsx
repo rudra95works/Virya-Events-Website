@@ -62,6 +62,7 @@ export function ContactSection() {
     email: formData.get('email'),
     eventType: formData.get('eventType'),
     eventDetails: formData.get('message'),
+    referralCode: new URLSearchParams(window.location.search).get('ref') || '',
   }
 
   try {
