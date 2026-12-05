@@ -1,0 +1,3 @@
+# Owner operations MVP
+
+The existing verified Supabase account rudra@virya.in is the only authorised administrator. Sign-in uses the existing password or email code if enabled in the shared auth template. Other users are denied by auth.uid() and an isolated admin allowlist. No shared passwords are created. The console supports new Supabase enquiries, lead status updates, event records, vendor records, draft quotations and manual receipt/expense tracking. It is not a full CRM, payment gateway, contract system, GST invoicing system or customer portal. Historical Google Sheets leads are not imported. Cross-division links do not create tasks or orders. Source-level checks do not replace end-to-end verification.
