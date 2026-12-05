@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Last Updated */}
           <p className="mt-6 text-sm text-accent/80">
-            Last updated: 31 July 2026
+            Last updated: 5 December 2026
           </p>
 
           {/* Divider */}
@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
     <p className="mt-5 leading-10 text-muted-foreground">
   <strong>Effective Date:</strong> 31 July 2026
   <br />
-  <strong>Last Updated:</strong> 31 July 2026
+  <strong>Last Updated:</strong> 5 December 2026
 </p>
 
 <p className="mt-5 leading-10 text-muted-foreground">
@@ -114,6 +114,12 @@ export default function PrivacyPolicyPage() {
       <li>Referral Source</li>
       <li>Date and Time of Visit</li>
     </ul>
+  </section>
+
+  <section>
+    <h2 className="text-2xl font-semibold">AI planning, private links and event files</h2>
+    <p className="mt-5 leading-10 text-muted-foreground">Our event planning assistant processes the messages and event requirements you provide using an external AI service. We use these details to assist with planning and enquiries. Please avoid entering unnecessary sensitive information. New event inspiration and delivery images are stored privately; authorised staff or recipients of a valid event access link may access relevant files. Earlier uploads may have been stored using public links and are not automatically relocated.</p>
+    <p className="mt-5 leading-10 text-muted-foreground">Private event and invitation links can be used by anyone who holds the link until they expire or are revoked. Guest RSVP information is collected for the event organiser. Referral codes and campaign parameters may be associated with enquiries for attribution. New enquiries are stored in our operational database and may also be mirrored to Google Sheets for business reporting.</p>
   </section>
 
   <section>

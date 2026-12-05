@@ -122,6 +122,8 @@ useEffect(() => {
 }, [messages, loading]);
 
 useEffect(() => {
+  // Remove the legacy persistent cache; new chats are tab-scoped.
+  try { localStorage.removeItem('virya-chat') } catch {}
   const saved = sessionStorage.getItem(STORAGE_KEY);
 
   if (!saved) return;

@@ -22,5 +22,6 @@ export async function nativeApi<T>(token:string,path:string,method='GET',payload
  if(prefer)headers.Prefer=prefer
  const r=await fetch(url()+path,{method,headers,...(payload?{body:JSON.stringify(payload)}:{}),cache:'no-store',signal:AbortSignal.timeout(10000)})
  if(!r.ok)throw new RequestError(r.status===401||r.status===403?403:400,'Native integration rejected the request. Review permissions and input.')
- return (r.status===204||r.headers.get('content-length')==='0'?null:await r.json()) as T
+ const raw=await r.text()
+ return (raw?JSON.parse(raw):null) as T
 }
