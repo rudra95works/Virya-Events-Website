@@ -63,6 +63,9 @@ export function ContactSection() {
     eventType: formData.get('eventType'),
     eventDetails: formData.get('message'),
     referralCode: new URLSearchParams(window.location.search).get('ref') || '',
+    utm_source: new URLSearchParams(window.location.search).get('utm_source') || '',
+    utm_campaign: new URLSearchParams(window.location.search).get('utm_campaign') || '',
+    utm_medium: new URLSearchParams(window.location.search).get('utm_medium') || '',
   }
 
   try {
