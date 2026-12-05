@@ -1,10 +1,9 @@
 import Groq from "groq-sdk";
 import { NextResponse } from "next/server";
 import { buildPrompt } from "./buildPrompt";
+import { guard, body, requireLead, clean, RequestError, failure } from "@/app/lib/events-security";
 
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-});
+
 
 type ChatMessage = {
   role: "user" | "assistant";
@@ -59,7 +58,7 @@ const guidedFlow = [
     field: "budget",
     question: "What's your approximate event budget?",
     options: [
-      "Under ₹1 Lakh",
+      "Under ₹15,000", "₹15,000–30,000", "₹30,000–60,000", "₹60,000–1 Lakh",
       "₹1–3 Lakhs",
       "₹3–5 Lakhs",
       "₹5 Lakhs+",
@@ -119,6 +118,9 @@ return null;
 
 export async function POST(req: Request) {
   try {
+    await guard(req,"chat",100);
+    const raw=await body(req);
+    requireLead(req,raw.leadId);
     const {
   leadId,
   lead,
@@ -146,10 +148,11 @@ uploadedImages: {
   url: string;
   filename: string;
 }[];
-} = await req.json();
-console.log("Lead received:", lead);
+} = raw as any;
+if (!lead || !Array.isArray(lead.services) || !Array.isArray(messages) || messages.length>200 || messages.some(m=>!m||!["user","assistant"].includes(m.role)||typeof m.content!=="string"||m.content.length>4000)) throw new RequestError(400,"Invalid conversation.");
 
-    const recentMessages = messages;
+
+    const recentMessages = messages.slice(-20).map(m=>({role:m.role,content:clean(m.content,4000)}));
 
     const latestMessage =
   recentMessages[recentMessages.length - 1]?.content ?? "";
@@ -165,7 +168,7 @@ if (
   latestMessage !== ""
 ) {
   if (
-  field &&
+  ["eventType","eventDate","guests","venue","budget","services"].includes(field) &&
   latestMessage !== "__SYSTEM_START__"
 ) {
 
@@ -234,9 +237,6 @@ const systemPrompt = buildPrompt(
   `
 Current Lead Information
 
-Name: ${lead.name}
-Phone: ${lead.phone}
-Email: ${lead.email}
 
 Event Type: ${lead.eventType}
 Guests: ${lead.guests}
@@ -255,7 +255,9 @@ ${latestMessage}
   },
   uploadedImages
 );
+    const groq = new Groq({apiKey:process.env.GROQ_API_KEY});
     const chatCompletion = await groq.chat.completions.create({
+      max_completion_tokens: 1200,
       model: "llama-3.3-70b-versatile",
       response_format: {
         type: "json_object",
@@ -281,26 +283,20 @@ ${latestMessage}
       parsed.reply ||
       "Sorry, I couldn't generate a response.";
 
-    const aiLeadUpdate = parsed.leadUpdate || {};
+    const aiLeadUpdate = parsed.leadUpdate && typeof parsed.leadUpdate==="object" ? parsed.leadUpdate : {};
 
 const leadUpdate = {
   ...lead,
 };
 
 for (const [key, value] of Object.entries(aiLeadUpdate)) {
-  if (
-    value !== "" &&
-    value !== null &&
-    value !== undefined
-  ) {
-    (leadUpdate as any)[key] = value;
-  }
+ if (["eventType","eventDate","guests","venue","budget","requirements"].includes(key) && typeof value==="string" && value.trim()) (leadUpdate as any)[key]=clean(value,1000);
+ if(key==="services"&&Array.isArray(value)&&value.length) leadUpdate.services=value.slice(0,20).map(v=>clean(v,100)).filter(Boolean);
 }
-
     const conversationSummary =
       parsed.conversationSummary || "";
 
-    console.log("Lead Update:", leadUpdate);
+    
 
     return NextResponse.json({
   reply,
@@ -313,7 +309,8 @@ for (const [key, value] of Object.entries(aiLeadUpdate)) {
 
   } catch (error) {
 
-    console.error(error);
+    if(error instanceof RequestError) return failure(error);
+    console.error("Events AI request failed");
 
     return NextResponse.json(
       {

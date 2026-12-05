@@ -8,7 +8,8 @@ import { Logo } from '@/components/logo'
 
 const navLinks = [
   { label: 'Home', href: '/#home' },
-  { label: 'Services', href: '/#services' },
+  { label: 'Events & Services', href: '/events' },
+  { label: 'Packages', href: '/packages' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ]
@@ -37,7 +38,7 @@ export function SiteHeader() {
         'fixed inset-x-0 top-0 z-50 transition-all duration-500',
         scrolled
           ? 'border-b border-white/10 bg-black/95 backdrop-blur-2xl shadow-xl'
-          : 'border-b border-transparent bg-transparent',
+          : 'border-b border-transparent bg-black/40',
       )}
     >
       <div
@@ -50,21 +51,21 @@ export function SiteHeader() {
           <Logo
             className={cn(
               'h-8 w-8 transition-colors duration-300',
-              scrolled ? 'text-white' : 'text-black',
+              scrolled ? 'text-white' : 'text-white',
             )}
           />
 
           <span
             className={cn(
               'font-heading text-lg font-semibold tracking-tight transition-colors duration-300',
-              scrolled ? 'text-white' : 'text-black',
+              scrolled ? 'text-white' : 'text-white',
             )}
           >
             Virya{' '}
             <span
               className={cn(
                 'font-normal transition-colors duration-300',
-                scrolled ? 'text-white/70' : 'text-black/70',
+                scrolled ? 'text-white/70' : 'text-white/70',
               )}
             >
               Events
@@ -72,7 +73,7 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 lg:gap-8 md:flex" aria-label="Primary">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -81,7 +82,7 @@ export function SiteHeader() {
                 'text-sm font-medium transition-colors duration-300',
                 scrolled
                   ? 'text-white/90 hover:text-white'
-                  : 'text-black/90 hover:text-black',
+                  : 'text-white/90 hover:text-white',
               )}
             >
               {link.label}
@@ -105,7 +106,7 @@ export function SiteHeader() {
           type="button"
           className={cn(
             'inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-300 md:hidden',
-            scrolled ? 'text-white' : 'text-black',
+            scrolled ? 'text-white' : 'text-white',
           )}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}

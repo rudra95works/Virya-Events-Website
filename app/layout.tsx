@@ -15,12 +15,12 @@ const manrope = Manrope({
   display: 'swap',
 })
 
-const siteUrl = 'https://viryaevents.example.com'
+const siteUrl = 'https://events.virya.in'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Virya Events — Premium Event Planning & Management',
+    default: 'Virya Events — Event Planning & Management in Bengaluru',
     template: '%s | Virya Events',
   },
   description:
@@ -65,7 +65,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  generator: 'v0.app',
   icons: {
   icon: '/favicon.ico',
   apple: '/apple-icon.png',
@@ -86,8 +85,8 @@ const localBusinessJsonLd = {
     'Premium event planning and management for birthdays, corporate events, housewarming ceremonies and private celebrations.',
   image: `${siteUrl}/images/hero-event.png`,
   url: siteUrl,
-  telephone: '+91-98765-43210',
-  email: 'hello@viryaevents.com',
+  telephone: '+91-97316-20695',
+  email: 'connect@virya.in',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Bengaluru',

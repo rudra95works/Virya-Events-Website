@@ -39,13 +39,18 @@ const eventTypes = [
   'Baby Shower',
   'Anniversary',
   'Other',
+  'Vendor partnership',
 ]
 
 export function ContactSection() {
   const [submitted, setSubmitted] = useState(false)
+  const [sending,setSending]=useState(false)
+  const [reference,setReference]=useState('')
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
   e.preventDefault()
+  if(sending)return
+  setSending(true)
 
   const form = e.currentTarget
 
@@ -75,11 +80,12 @@ export function ContactSection() {
     }
 
     form.reset()
+    setReference(result.leadId || '')
     setSubmitted(true)
   } catch (error) {
     console.error(error)
     alert('Something went wrong. Please try again.')
-  }
+  } finally {setSending(false)}
 }
 
   return (
@@ -163,6 +169,7 @@ export function ContactSection() {
   requirements and get in touch within one business day to
   discuss your event.
 </p>
+{reference && <p className="mt-4 break-all text-xs">Enquiry reference: {reference}</p>}
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3">
@@ -179,7 +186,7 @@ export function ContactSection() {
   required
   autoComplete="name"
   className={inputClass}
-  placeholder="John Smith"
+  placeholder="Your name"
 />
                     </Field>
 
@@ -204,7 +211,7 @@ export function ContactSection() {
   required
   autoComplete="email"
   className={inputClass}
-  placeholder="john@example.com"
+  placeholder="you@example.com"
 />
                   </Field>
 
@@ -240,15 +247,16 @@ export function ContactSection() {
 
                   <Button
                     type="submit"
+                    disabled={sending}
                     size="lg"
-                    className="group h-12 w-full rounded-2xl bg-primary text-base font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[0_12px_30px_-14px_rgba(255,255,255,0.25)]"
+                    className="group h-12 w-full rounded-full bg-primary text-base font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[0_12px_30px_-14px_rgba(255,255,255,0.25)]"
                   >
-                    Send Request
+                    {sending ? 'Sending…' : 'Send Request'}
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Button>
 
                   <p className="text-center text-sm leading-5 text-muted-foreground">
-                    Your details stay private. Response within one business day.
+                    Your details are used to respond to your enquiry. See our <a href="/privacy-policy" className="underline">Privacy Policy</a>.
                   </p>
                 </form>
               )}

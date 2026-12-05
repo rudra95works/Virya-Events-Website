@@ -131,7 +131,7 @@ If the number above is greater than 0:
 
 • The uploaded inspiration images have already been received successfully.
 • They are attached to this enquiry.
-• The Virya Events planning team has access to them and will consider them while planning the event, preparing recommendations, selecting vendors and creating the quotation.
+• The references are private attachments and the planning team can consider them while planning the event, preparing recommendations, selecting vendors and creating the quotation.
 • The customer may naturally refer to those uploaded images later in the conversation using contextual language such as "this", "that", "these", "those", or similar references.
 `;
 

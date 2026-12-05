@@ -32,7 +32,7 @@ type Lead = {
 };
 export default function ChatBot() {
 
-  const STORAGE_KEY = "virya-chat";
+  const STORAGE_KEY = "virya-chat-v2";
 
   const [message, setMessage] = useState("");
 
@@ -109,13 +109,7 @@ const [promptDismissed, setPromptDismissed] = useState(false);
 
 const [showMenu, setShowMenu] = useState(false);
 
-console.log({
-  showPrompt,
-  showLeadForm,
-  isOpen,
-  promptDismissed,
-  chatMode,
-});
+
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -128,7 +122,7 @@ useEffect(() => {
 }, [messages, loading]);
 
 useEffect(() => {
-  const saved = localStorage.getItem(STORAGE_KEY);
+  const saved = sessionStorage.getItem(STORAGE_KEY);
 
   if (!saved) return;
 
@@ -159,7 +153,7 @@ setIsOpen(data.isOpen ?? false);
 }, []);
 
 useEffect(() => {
-  localStorage.setItem(
+  sessionStorage.setItem(
     STORAGE_KEY,
     JSON.stringify({
   lead,
@@ -182,6 +176,9 @@ useEffect(() => {
   messages,
   leadId,
   chatMode,
+  currentField,
+  currentQuestion,
+  options,
   showLeadForm,
   selectedServices,
   promptDismissed,
@@ -340,6 +337,7 @@ const res = await fetch("/api/chat", {
     });
 
     const data = await res.json();
+    if(!res.ok) throw new Error(res.status===403?'Your session expired. Start a new conversation from the menu.':'Unable to send message. Please retry.');
 
     setChatMode(data.mode ?? "chat");
 
@@ -453,24 +451,23 @@ const res = await fetch("/api/chat", {
  function handleImageUpload(
   e: React.ChangeEvent<HTMLInputElement>
 ) {
-  console.log("🔥 handleImageUpload fired");
+
 
   const files = e.target.files;
 
-  console.log("Files:", files);
 
   if (!files || files.length === 0) {
-    console.log("No files selected");
+
     return;
   }
 
-  const newFiles = Array.from(files);
+  const newFiles = Array.from(files).filter(f=>['image/jpeg','image/png','image/webp'].includes(f.type)&&f.size<=1200000);
+  if(newFiles.length!==files.length) alert('Use JPEG, PNG or WebP files up to 1.2 MB each.');
 
-  console.log("Adding:", newFiles);
 
   setSelectedImages((prev) => {
-    const updated = [...prev, ...newFiles];
-    console.log("Updated selectedImages:", updated);
+    const updated = [...prev, ...newFiles].slice(0,3);
+
     return updated;
   });
 
@@ -498,7 +495,6 @@ const res = await fetch("/api/chat", {
 
     setLeadId(data.leadId);
 
-    console.log("Lead Created:", data.leadId);
 
     return true;
 
@@ -540,7 +536,7 @@ async function startConversation() {
 }
 
 function resetConversation() {
-  localStorage.removeItem(STORAGE_KEY);
+  sessionStorage.removeItem(STORAGE_KEY);
 
   setMessage("");
   setMessages([]);

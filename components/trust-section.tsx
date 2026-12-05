@@ -39,7 +39,7 @@ export function TrustSection() {
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">
-            What sets use different?
+            What Sets Us Apart
           </p>
 
           <h2 className="font-heading mt-3 text-balance text-3xl font-semibold tracking-[-0.02em] text-primary sm:text-4xl">

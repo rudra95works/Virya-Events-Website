@@ -10,6 +10,8 @@ import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
 import ChatBot from "@/components/chatbot"
 
+export const metadata = { alternates: { canonical: '/' } }
+
 export default function Page() {
   return (
     <>
